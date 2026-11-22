@@ -39,7 +39,7 @@ Every member is optional: `poscar` (default `files/POSCAR`), `incar` (default
 `vasp.command` workspace setting overrides `vasp_command`:
 
 ```console
-httk workspace settings set --key vasp.command --value 'srun vasp_std' WORKSPACE
+httk workspace set -w WORKSPACE vasp.command='srun vasp_std'
 ```
 
 These native-language runners call the generic `run` verb, which is not
@@ -96,7 +96,7 @@ A workflow is installed in a workspace before jobs of it are created;
 `--install` installs (and builds) it first:
 
 ```console
-httk job new --install --workflow 'git+https://github.com/httk/workflows-vasp-other-languages@<ref>#vasp-relax-c' --input structure=POSCAR
+httk job new --install 'git+https://github.com/httk/workflows-vasp-other-languages@<ref>#vasp-relax-c' --input structure=POSCAR
 ```
 
 `<ref>` may be a commit, branch, or tag, or omitted for the default branch; it
@@ -112,7 +112,7 @@ httk plugin install 'git+https://github.com/httk/workflows-vasp-other-languages'
 
 installs all seven workflow packages listed in `httk_plugin.toml` at once on
 this machine; each is still installed into a workspace (`httk job new
---install --workflow vasp.relax-c`) before its jobs are created.
+--install vasp.relax-c`) before its jobs are created.
 
 ## Install with pip
 
